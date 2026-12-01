@@ -19,18 +19,6 @@ ghcr.io/below-z3r0/b3l0w-ort:amd-1.31
 | intel | OpenVINO runtime 2026.4.1 | OpenVINO, compilado |
 | amd | ROCm 6.4 | MIGraphX, compilado |
 
-## Build
-
-```sh
-docker build -f docker/base.Dockerfile --target base-cpu -t b3l0w-ort:cpu-1.31 .
-docker build -f docker/base.Dockerfile --target base-cuda -t b3l0w-ort:cuda-1.31 .
-docker build -f docker/base.Dockerfile --target base-intel -t b3l0w-ort:intel-1.31 .
-docker build -f docker/base.Dockerfile --target base-amd -t b3l0w-ort:amd-1.31 .
-```
-
-El workflow `.github/workflows/ort.yml` hace las cuatro variantes en matrix. Cada variante corre en
-su propia VM; no se borra nada a mano: el runner se destruye al terminar el job.
-
 ## Consumo desde una app
 
 ```dockerfile
@@ -47,3 +35,8 @@ La app debe incluir su propio entrypoint; la base deja `tini`, usuario `argos`, 
 - Subir `ORT_VERSION` o cambiar OpenVINO/ROCm obliga a reconstruir la base.
 - Un cambio de app **no** toca este repo.
 - Los tags de app deben declarar con qué base se construyeron (label o digest en el manifiesto).
+
+## Desarrollo
+
+Para construir las imágenes, publicarlas y verificarlas:
+[`docs/maintainer.md`](docs/maintainer.md).
